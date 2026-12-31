@@ -1,0 +1,55 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "docx-cestina"
+version = "0.1.0"
+description = "Čeština (cs-CZ), automatické číslování, kontrola a jednoduchý PDF převod pro dokumenty DOCX v Pythonu."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    { name = "Mike Oganesjan" },
+]
+keywords = ["docx", "python-docx", "czech", "cestina", "word", "numbering", "lint", "pdf"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Natural Language :: Czech",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business :: Office Suites",
+    "Topic :: Text Processing :: Markup :: XML",
+]
+dependencies = [
+    "python-docx>=1.1.0",
+]
+
+[project.optional-dependencies]
+pdf = [
+    "reportlab>=4.0.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "reportlab>=4.0.0",
+]
+
+[project.scripts]
+docx-cestina = "docx_cestina.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/MikeJeGit/docx-cestina"
+Repository = "https://github.com/MikeJeGit/docx-cestina"
+Issues = "https://github.com/MikeJeGit/docx-cestina/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/docx_cestina"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
